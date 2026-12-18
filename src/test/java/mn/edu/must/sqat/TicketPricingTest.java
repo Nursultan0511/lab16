@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * ЭХЛЭЛИЙН тестүүд — ангиудын ДУНДААС авсан "аюулгүй" утгууд.
@@ -66,5 +68,38 @@ class TicketPricingTest {
     @DisplayName("finalPrice: 10 хүний бүлэг, энгийн өдөр 8500")
     void groupDiscountWeekday() {
         assertEquals(8500, tp.finalPrice(30, false, 10));
+    }
+
+    @ParameterizedTest(name = "basePrice boundary age={0}")
+    @CsvSource({
+        "0, 0",
+        "5, 0",
+        "6, 5000",
+        "17, 5000",
+        "18, 10000",
+        "64, 10000",
+        "65, 4000",
+        "120, 4000"
+    })
+    void basePriceAtBoundaries(int age, int expectedPrice) {
+        assertEquals(expectedPrice, tp.basePrice(age));
+    }
+
+    @ParameterizedTest(name = "basePrice invalid age={0}")
+    @CsvSource({"-1", "121"})
+    void basePriceRejectsInvalidAge(int age) {
+        assertThrows(IllegalArgumentException.class, () -> tp.basePrice(age));
+    }
+
+    @ParameterizedTest(name = "finalPrice weekend={0}, groupSize={1}, expected={2}")
+    @CsvSource({
+        "false, 1, 10000",
+        "true, 1, 12000",
+        "false, 9, 10000",
+        "false, 10, 8500",
+        "true, 10, 10200"
+    })
+    void finalPriceAtBoundaries(boolean weekend, int groupSize, int expectedPrice) {
+        assertEquals(expectedPrice, tp.finalPrice(30, weekend, groupSize));
     }
 }
