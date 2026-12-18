@@ -31,3 +31,12 @@ mvn test-compile org.pitest:pitest-maven:mutationCoverage   # тайлан: targ
 | 1 | `TicketPricing.java:36` — `age <= 6` | 6 наснаас хүүхдийн 5000₮ үнэ эхэлнэ; үнэгүй нас 0–5 | `basePriceAtBoundaries[3]`: `expected: <5000> but was: <0>` | Зааг утга |
 | 2 | `TicketPricing.java:42` — `age > 65` | 65–120 нас ахмадын 4000₮ үнэ авна | `basePriceAtBoundaries[7]`: `expected: <4000> but was: <10000>` | Зааг утга |
 | 3 | `TicketPricing.java:55` — `price / 20` | Амралтын өдөр суурь үнэд 20% нэмнэ; бүлгийн хөнгөлөлт нэмэгдлийн дараа тооцогдоно | `finalPriceAtBoundaries[2]`: `expected: <12000> but was: <10500>`; `finalPriceAtBoundaries[5]`: `expected: <10200> but was: <8925>` | Тогтмол/тооцоолол |
+
+## PR #2 — mutation score
+
+| Үе | Лог | Generated | Killed | Score |
+|-----|-----|-----------|--------|-------|
+| Өмнө | `results/pit-before.txt` | 31 | 31 | 100% |
+| Дараа | `results/pit-after.txt` | 31 | 31 | 100% |
+
+PIT-ийн эхний ажиллуулалтаар амьд мутант гараагүй тул нэмэлт тест шаардлагагүй байв. PR #1-ийн заагийн параметр тестүүд `0/5/6`, `64/65/120`, хүчингүй `-1/121` наснуудыг; бүлгийн `9/10` зааг, weekday/weekend үнийн дараалал болон хүчингүй бүлгийг шалгаснаар PIT-ийн 31 мутантыг бүгдийг устгасан. Давтан ажиллуулалт ижил Generated/Killed тоотой гарсан.
