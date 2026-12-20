@@ -1,27 +1,23 @@
 # Лаб 16 — Эцсийн нэгтгэсэн даалгавар
 
+## Орчны хувилбарууд (`results/versions.txt`)
+
+```text
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+Apache Maven 3.9.9
+Maven home: /usr/share/maven
+Java version: 21.0.13.1, vendor: Debian, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "6.12.121+deb13-amd64", arch: "amd64", family: "unix"
+```
+
 F.CSA313 Программ хангамжийн чанарын баталгаа ба тест (2026 намар)
 Нэр: Д.Нурсолтан
 Код: В232270039
 Кино театрын тасалбарын үнийн логик (TicketPricing) — спецификацитай,
 гэхдээ хэрэгжүүлэлтэд ХЭД ХЭДЭН алдаа нуугдсан.
-
-## Урсгал
-
-1. **Тест дизайн** — `test-design.md`-д EP/BVA хүснэгт бөглөх
-2. **Репо + CI** — branch protection, гурван хаалгатай `mvn -B verify`
-3. **PR #1** — спецификациас тестүүд бичих → улаан → алдаа баримтжуулж засах → ногоон
-4. **PR #2** — PIT mutation score хэмжиж сайжруулах
-5. **Review** — `review-checklist.md`-ээр
-
-## Командууд
-
-```bash
-mvn verify                                     # 3 хаалга: checkstyle + тест + хамралт(80%)
-mvn test-compile org.pitest:pitest-maven:mutationCoverage   # тайлан: target/pit-reports/index.html (test-compile-гүй бол «No mutations found»)
-```
-
-Дэлгэрэнгүйг лабораторийн удирдамжаас харна уу.
 
 ## PR #1 — илэрсэн алдаанууд
 
