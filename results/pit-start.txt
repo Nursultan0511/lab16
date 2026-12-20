@@ -11,22 +11,22 @@ Audit done.
 [INFO] You have 0 Checkstyle violations.
 [INFO] 
 [INFO] --- jacoco:0.8.12:prepare-agent (default) @ lab16-final ---
-[INFO] argLine set to -javaagent:/home/nursultan/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/nursultan/Documents/26-27/F.CSA313/lab16/lab16-final/target/jacoco.exec
+[INFO] argLine set to -javaagent:/home/nursultan/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/tmp/lab16-starter-pit/target/jacoco.exec
 [INFO] 
 [INFO] --- resources:3.3.1:resources (default-resources) @ lab16-final ---
-[INFO] skip non existing resourceDirectory /home/nursultan/Documents/26-27/F.CSA313/lab16/lab16-final/src/main/resources
+[INFO] skip non existing resourceDirectory /tmp/lab16-starter-pit/src/main/resources
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ lab16-final ---
 [INFO] Nothing to compile - all classes are up to date.
 [INFO] 
 [INFO] --- resources:3.3.1:testResources (default-testResources) @ lab16-final ---
-[INFO] skip non existing resourceDirectory /home/nursultan/Documents/26-27/F.CSA313/lab16/lab16-final/src/test/resources
+[INFO] skip non existing resourceDirectory /tmp/lab16-starter-pit/src/test/resources
 [INFO] 
 [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lab16-final ---
 [INFO] Nothing to compile - all classes are up to date.
 [INFO] 
 [INFO] --- pitest:1.16.1:mutationCoverage (default-cli) @ lab16-final ---
-[INFO] Root dir is : /home/nursultan/Documents/26-27/F.CSA313/lab16/lab16-final
+[INFO] Root dir is : /tmp/lab16-starter-pit
 [INFO] Found plugin : Default csv report plugin
 [INFO] Found plugin : Default xml report plugin
 [INFO] Found plugin : Default html report plugin
@@ -72,48 +72,82 @@ Audit done.
 [INFO] Adding org.pitest:pitest-junit5-plugin to SUT classpath
 [INFO] Adding org.pitest:pitest to SUT classpath
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.10.2 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
-[INFO] Mutating from /home/nursultan/Documents/26-27/F.CSA313/lab16/lab16-final/target/classes
-[INFO] Replacing properties in argLine -javaagent:/home/nursultan/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/nursultan/Documents/26-27/F.CSA313/lab16/lab16-final/target/jacoco.exec
-10:17:57 PM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-10:17:57 PM PIT >> INFO : Created 1 mutation test units in pre scan
+[INFO] Mutating from /tmp/lab16-starter-pit/target/classes
+[INFO] Replacing properties in argLine -javaagent:/home/nursultan/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/tmp/lab16-starter-pit/target/jacoco.exec
+11:31:33 AM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+11:31:33 AM PIT >> INFO : Created 1 mutation test units in pre scan
+11:31:33 AM PIT >> INFO : Sending 2 test classes to minion
+11:31:33 AM PIT >> INFO : Sent tests to minion
+/-\|/-\|11:31:34 AM PIT >> INFO : Calculated coverage in 0 seconds.
+11:31:34 AM PIT >> INFO : Created 1 mutation test units
+/11:31:35 AM PIT >> INFO : Completed in 2 seconds
+================================================================================
+- Mutators
+================================================================================
+> org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
+>> Generated 7 Killed 6 (86%)
+> KILLED 6 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
+>> Generated 7 Killed 2 (29%)
+> KILLED 2 SURVIVED 5 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.returns.PrimitiveReturnsMutator
+>> Generated 4 Killed 4 (100%)
+> KILLED 4 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_ELSE
+>> Generated 1 Killed 1 (100%)
+> KILLED 1 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_IF
+>> Generated 7 Killed 6 (86%)
+> KILLED 6 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.MathMutator
+>> Generated 4 Killed 3 (75%)
+> KILLED 3 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+> org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_EQUAL_IF
+>> Generated 1 Killed 1 (100%)
+> KILLED 1 SURVIVED 0 TIMED_OUT 0 NON_VIABLE 0 
+> MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
+> NO_COVERAGE 0 
+--------------------------------------------------------------------------------
+================================================================================
+- Timings
+================================================================================
+> pre-scan for mutations : < 1 second
+> scan classpath : < 1 second
+> coverage and dependency analysis : < 1 second
+> build mutation tests : < 1 second
+> run mutation analysis : 1 seconds
+--------------------------------------------------------------------------------
+> Total  : 2 seconds
+--------------------------------------------------------------------------------
+================================================================================
+- Statistics
+================================================================================
+>> Line Coverage (for mutated classes only): 18/18 (100%)
+>> Generated 31 mutations Killed 23 (74%)
+>> Mutations with no coverage 0. Test strength 74%
+>> Ran 74 tests (2.39 tests per mutation)
+Enhanced functionality available at https://www.arcmutate.com/
 [INFO] ------------------------------------------------------------------------
-[INFO] BUILD FAILURE
+[INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  1.138 s
-[INFO] Finished at: 2026-12-18T22:17:57+08:00
+[INFO] Total time:  4.546 s
+[INFO] Finished at: 2026-12-20T11:31:35+08:00
 [INFO] ------------------------------------------------------------------------
-[ERROR] Failed to execute goal org.pitest:pitest-maven:1.16.1:mutationCoverage (default-cli) on project lab16-final: Execution default-cli of goal org.pitest:pitest-maven:1.16.1:mutationCoverage failed: Operation not permitted
-[ERROR] 
-[ERROR] Please copy and paste the information and the complete stacktrace below when reporting an issue
-[ERROR] VM : OpenJDK 64-Bit Server VM
-[ERROR] Vendor : Debian
-[ERROR] Version : 21.0.13.1+2-1-deb13u1-Debian
-[ERROR] Uptime : 1671
-[ERROR] Input -> 
-[ERROR]  1 : -Djansi.mode=strip
-[ERROR]  2 : -Dclassworlds.conf=/usr/share/maven/bin/m2.conf
-[ERROR]  3 : -Dmaven.home=/usr/share/maven
-[ERROR]  4 : -Dlibrary.jansi.path=/usr/share/maven/lib/jansi-native
-[ERROR]  5 : -Dmaven.multiModuleProjectDirectory=/home/nursultan/Documents/26-27/F.CSA313/lab16/lab16-final
-[ERROR] BootClassPathSupported : false
-[ERROR] 
-[ERROR] 
-[ERROR] Please copy and paste the information and the complete stacktrace below when reporting an issue
-[ERROR] VM : OpenJDK 64-Bit Server VM
-[ERROR] Vendor : Debian
-[ERROR] Version : 21.0.13.1+2-1-deb13u1-Debian
-[ERROR] Uptime : 1671
-[ERROR] Input -> 
-[ERROR]  1 : -Djansi.mode=strip
-[ERROR]  2 : -Dclassworlds.conf=/usr/share/maven/bin/m2.conf
-[ERROR]  3 : -Dmaven.home=/usr/share/maven
-[ERROR]  4 : -Dlibrary.jansi.path=/usr/share/maven/lib/jansi-native
-[ERROR]  5 : -Dmaven.multiModuleProjectDirectory=/home/nursultan/Documents/26-27/F.CSA313/lab16/lab16-final
-[ERROR] BootClassPathSupported : false
-[ERROR] -> [Help 1]
-[ERROR] 
-[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
-[ERROR] Re-run Maven using the -X switch to enable full debug logging.
-[ERROR] 
-[ERROR] For more information about the errors and possible solutions, please read the following articles:
-[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginExecutionException
